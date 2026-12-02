@@ -74,35 +74,40 @@
         "update-major": "run-s update-npm-major update-cargo-major"
     },
     "devDependencies": {
-        "@azure/msal-node": "7.1.2",
-        "@bytecodealliance/jco": "1.40.0",
+        "@bytecodealliance/jco": "1.43.0",
         "@eslint/css": "2.0.1",
         "@eslint/js": "10.0.1",
-        "@types/node": "26.6.6",
+        "@types/node": "26.6.11",
         "@types/vscode": "1.99.0",
-        "@typescript-eslint/parser": "8.72.1",
+        "@typescript-eslint/parser": "8.74.0",
         "@typescript/native": "npm:typescript@7.0.2",
-        "@vitest/coverage-v8": "5.0.5",
-        "@vitest/ui": "5.0.5",
-        "@vscode/vsce": "4.1.0",
+        "@vitest/coverage-v8": "5.1.2",
+        "@vitest/ui": "5.1.2",
+        "@vscode/vsce": "4.1.1",
         "esbuild": "0.28.2",
         "esbuild-node-externals": "2.0.0",
-        "eslint": "10.13.0",
+        "eslint": "10.16.0",
         "eslint-plugin-prettier": "5.5.7",
-        "globals": "17.13.0",
+        "globals": "17.15.0",
         "npm-run-all": "4.1.5",
-        "ovsx": "1.3.0",
-        "prettier": "3.9.10",
-        "rimraf": "6.1.3",
+        "ovsx": "1.4.0",
+        "prettier": "3.10.2",
+        "rimraf": "6.1.4",
         "tsx": "4.23.15",
         "typescript": "npm:@typescript/typescript6@6.0.2",
-        "typescript-eslint": "8.72.1",
-        "vitest": "5.0.5",
+        "typescript-eslint": "8.74.0",
+        "vitest": "5.1.2",
         "vscode-tmgrammar-test": "0.1.3",
-        "wit-bindgen-wasm": "file:wit-bindgen-wasm/pkg"
+        "wit-bindgen-wasm": "file:wit-bindgen-wasm/pkg",
+        "minimatch": "11.0.10",
+        "tar": "8.1.0"
     },
     "overrides": {
-        "@azure/msal-node": "7.1.2"
+        "minimatch": "11.0.10",
+        "tar": "8.1.0",
+        "vscode-tmgrammar-test": {
+            "minimatch": "3.1.5"
+        }
     },
     "contributes": {
         "colors": [
