@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.37](https://github.com/bytecodealliance/vscode-wit/compare/wit-idl-v0.3.36...wit-idl-v0.3.37) (2026-12-03)
+
+
+### Bug Fixes
+
+* bump versions (security) ([f9a1e26](https://github.com/bytecodealliance/vscode-wit/commit/f9a1e2671ae74e3b24c1c0362b84b1bd6d94fade))
+
 ## [0.3.36](https://github.com/bytecodealliance/vscode-wit/compare/wit-idl-v0.3.35...wit-idl-v0.3.36) (2026-10-29)
 
 
