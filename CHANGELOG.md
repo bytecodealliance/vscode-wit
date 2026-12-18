@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.38](https://github.com/bytecodealliance/vscode-wit/compare/wit-idl-v0.3.37...wit-idl-v0.3.38) (2026-12-18)
+
+
+### Features
+
+* add D language support for bindings generation ([f623629](https://github.com/bytecodealliance/vscode-wit/commit/f623629e792ea9ec6511b123e9767e8a7ebd2bef))
+
 ## [0.3.37](https://github.com/bytecodealliance/vscode-wit/compare/wit-idl-v0.3.36...wit-idl-v0.3.37) (2026-12-03)
 
 
