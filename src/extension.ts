@@ -526,6 +526,7 @@ export function activate(context: vscode.ExtensionContext) {
             csharp: "C#",
             go: "Go",
             moonbit: "MoonBit",
+            d: "D",
             markdown: "Markdown",
         };
         const languageLabel = languageLabels[language] ?? language;
@@ -690,7 +691,10 @@ export function activate(context: vscode.ExtensionContext) {
                 );
 
                 const mainFiles = ["src/lib.rs", "main.c", "Program.cs", "main.go", "main.mbt"];
-                const mainFile = mainFiles.find((f) => writtenFiles.includes(f)) || writtenFiles[0];
+                const mainFile =
+                    mainFiles.find((f) => writtenFiles.includes(f)) ||
+                    (language === "d" ? writtenFiles.find((f) => f.endsWith("/package.d")) : undefined) ||
+                    writtenFiles[0];
 
                 if (mainFile) {
                     const mainFilePath = path.join(outputPath, mainFile);
@@ -737,6 +741,7 @@ export function activate(context: vscode.ExtensionContext) {
         "moonbit",
         "wit-idl.generateGuestBindingsMoonBit"
     );
+    const generateGuestDCommand = createGenerateBindingsCommand("d", "wit-idl.generateGuestBindingsD");
 
     // Documentation generation commands
     const generateDocMarkdownCommand = createGenerateBindingsCommand("markdown", "wit-idl.generateDocMarkdown");
@@ -748,6 +753,7 @@ export function activate(context: vscode.ExtensionContext) {
         { alias: "wit-idl.generateBindingsCSharp", target: "wit-idl.generateGuestBindingsCSharp" },
         { alias: "wit-idl.generateBindingsGo", target: "wit-idl.generateGuestBindingsGo" },
         { alias: "wit-idl.generateBindingsMoonBit", target: "wit-idl.generateGuestBindingsMoonBit" },
+        { alias: "wit-idl.generateBindingsD", target: "wit-idl.generateGuestBindingsD" },
         { alias: "wit-idl.generateBindingsMarkdown", target: "wit-idl.generateDocMarkdown" },
     ];
 
@@ -767,6 +773,7 @@ export function activate(context: vscode.ExtensionContext) {
                 { label: "C#", commandId: "wit-idl.generateGuestBindingsCSharp" },
                 { label: "Go", commandId: "wit-idl.generateGuestBindingsGo" },
                 { label: "MoonBit", commandId: "wit-idl.generateGuestBindingsMoonBit" },
+                { label: "D", commandId: "wit-idl.generateGuestBindingsD" },
                 { label: "JavaScript", commandId: "wit-idl.generateGuestBindingsJavaScript" },
                 { label: "Markdown", commandId: "wit-idl.generateDocMarkdown" },
             ];
@@ -1062,6 +1069,7 @@ export function activate(context: vscode.ExtensionContext) {
         generateGuestCSharpCommand,
         generateGuestGoCommand,
         generateGuestMoonBitCommand,
+        generateGuestDCommand,
         generateDocMarkdownCommand,
         generateGuestJavaScriptCommand,
         generateHostJavaScriptCommand,

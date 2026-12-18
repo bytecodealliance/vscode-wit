@@ -294,6 +294,17 @@ describe("JavaScript bindings command contributions", () => {
         expect(cmd?.title).toBe("Generate JavaScript Bindings");
     });
 
+    it("includes D guest bindings in the command, submenu, and command palette", () => {
+        const commandId = "wit-idl.generateGuestBindingsD";
+        const command = pkg.contributes.commands.find((c) => c.command === commandId);
+        const submenu = pkg.contributes.menus["wit-idl.generateBindings.submenu"] || [];
+        const palette = pkg.contributes.menus.commandPalette || [];
+
+        expect(command?.title).toBe("Generate D Bindings");
+        expect(submenu.some((item) => item.command === commandId)).toBe(true);
+        expect(palette.some((item) => item.command === commandId)).toBe(true);
+    });
+
     it("all guest binding commands use generateGuestBindings prefix", () => {
         const guestCommands = pkg.contributes.commands.filter((c) =>
             c.command.startsWith("wit-idl.generateGuestBindings")

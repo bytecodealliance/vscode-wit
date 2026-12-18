@@ -11,6 +11,7 @@ use wit_bindgen_core::Files;
 use wit_bindgen_core::WorldGenerator;
 use wit_bindgen_cpp as cpp;
 use wit_bindgen_csharp as csharp;
+use wit_bindgen_d as d;
 use wit_bindgen_go as go;
 use wit_bindgen_markdown as markdown;
 use wit_bindgen_moonbit as moonbit;
@@ -286,6 +287,12 @@ impl exports::wit_bindgen::wasm::wit_validator::Guest for WitBindgenComponent {
                 source_path.as_deref(),
                 source_files_json.as_deref(),
             ),
+            "d" => generate_d_bindings(
+                &content,
+                world_name,
+                source_path.as_deref(),
+                source_files_json.as_deref(),
+            ),
             "moonbit" => generate_moonbit_bindings(
                 &content,
                 world_name,
@@ -302,7 +309,7 @@ impl exports::wit_bindgen::wasm::wit_validator::Guest for WitBindgenComponent {
                 let mut error_files = HashMap::new();
                 error_files.insert(
                     "error.txt".to_string(),
-                    format!("// Unsupported language: {}\n// Supported languages: rust, c, cpp, csharp, go, moonbit, markdown\n// Note: Go bindings moved to go.bytecodealliance.org/cmd/wit-bindgen-go", language)
+                    format!("// Unsupported language: {}\n// Supported languages: rust, c, cpp, csharp, go, d, moonbit, markdown\n// Note: Go bindings moved to go.bytecodealliance.org/cmd/wit-bindgen-go", language)
                 );
                 error_files
             }
@@ -684,6 +691,57 @@ fn generate_moonbit_bindings(
             error_files
         }
     }
+}
+
+fn generate_d_bindings(
+    content: &str,
+    world_name: Option<String>,
+    source_path: Option<&str>,
+    source_files_json: Option<&str>,
+) -> HashMap<String, String> {
+    match generate_d_with_wit_bindgen(
+        content,
+        world_name.as_deref(),
+        source_path,
+        source_files_json,
+    ) {
+        Ok(files) => files,
+        Err(e) => {
+            let mut error_files = HashMap::new();
+            error_files.insert(
+                "error.txt".to_string(),
+                format!("D binding generation failed: {e:#}"),
+            );
+            error_files
+        }
+    }
+}
+
+fn generate_d_with_wit_bindgen(
+    content: &str,
+    world_name: Option<&str>,
+    source_path: Option<&str>,
+    source_files_json: Option<&str>,
+) -> Result<HashMap<String, String>, anyhow::Error> {
+    let (mut resolve, package_id) = load_bindgen_resolve(
+        content,
+        source_path,
+        source_files_json,
+        "Failed to parse WIT content for D binding generation",
+    )?;
+
+    let world_id = resolve.select_world(&[package_id], world_name)?;
+
+    let opts = d::Opts::default();
+    let mut generator = opts.build(None);
+    let mut files = Files::default();
+    generator.generate(&mut resolve, world_id, &mut files)?;
+
+    let mut result = HashMap::new();
+    for (filename, content) in files.iter() {
+        result.insert(filename.to_string(), bytes_to_latin1_string(content));
+    }
+    Ok(result)
 }
 
 fn generate_moonbit_with_wit_bindgen(

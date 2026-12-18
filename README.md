@@ -8,7 +8,7 @@ _A comprehensive Visual Studio Code extension for WebAssembly Interface Type (WI
 - 🎨 Full syntax highlighting and code completion
 - ✅ Real-time syntax validation with detailed error diagnostics
 - 🔧 Automatic code formatting
-- 🌐 Generate guest bindings for Rust, C, C++, C#, Go, MoonBit, and JavaScript
+- 🌐 Generate guest bindings for Rust, C, C++, C#, Go, D, MoonBit, and JavaScript
 - 🧱 Generate JavaScript host bindings from WIT or `.wasm` components
 - 📚 Generate Markdown documentation from WIT definitions
 - 🧩 WebAssembly component detection and WIT extraction
@@ -58,6 +58,7 @@ Generate language bindings directly from WIT files or WebAssembly components:
 - **C++**: Generate C++ bindings
 - **C#**: Generate C# bindings for .NET projects
 - **Go**: Generate Go bindings
+- **D**: Generate D bindings
 - **MoonBit**: Generate MoonBit bindings
 - **JavaScript**: Generate JavaScript/TypeScript guest-side bindings
 
@@ -144,6 +145,9 @@ Access these commands via the Command Palette (`Ctrl+Shift+P` or `Cmd+Shift+P`):
 - **WIT: Generate Go Bindings**
   - Generates Go guest bindings
   
+- **WIT: Generate D Bindings**
+  - Generates D guest bindings
+
 - **WIT: Generate MoonBit Bindings**
   - Generates MoonBit guest bindings
 
